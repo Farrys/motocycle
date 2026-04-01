@@ -1,0 +1,60 @@
+@model ContactViewModel
+
+<section class="container page-section">
+    <div class="section-head">
+        <h1>Контактная информация</h1>
+        <p>Телефон: +7 (800) 555-12-19 · Адрес: Санкт-Петербург, Московский пр., 140 · Слоган: «Выбирай маршрут, а не компромисс».</p>
+    </div>
+
+    <div class="contacts-layout">
+        <div class="panel form-panel">
+            <h2>Написать менеджеру</h2>
+            <p>Пн–Сб: 10:00–20:00</p>
+            <p>Вс: 11:00–18:00</p>
+            <p>Email: sales@motovektor.ru</p>
+            <p>Telegram: <a href="https://t.me/motovektor_shop" target="_blank" rel="noopener">@@motovektor_shop</a></p>
+
+            @if (ViewBag.ContactSuccess != null)
+            {
+                <div class="status @(ViewBag.ContactSuccess ? "ok" : "error")">
+                    @(ViewBag.ContactSuccess ? "Сообщение принято и подготовлено к отправке." : "Проверьте корректность заполнения формы.")
+                </div>
+            }
+
+            <form method="post" class="form-grid" id="contactForm">
+                <label asp-for="Name">Имя</label>
+                <input asp-for="Name" />
+                <span asp-validation-for="Name" class="field-error"></span>
+
+                <label asp-for="Email">Email</label>
+                <input asp-for="Email" />
+                <span asp-validation-for="Email" class="field-error"></span>
+
+                <label asp-for="Message">Сообщение</label>
+                <textarea asp-for="Message"></textarea>
+                <span asp-validation-for="Message" class="field-error"></span>
+
+                <button class="btn btn-primary" type="submit">Отправить</button>
+            </form>
+        </div>
+        <div class="panel map-placeholder">
+            <h2>Магазин на карте</h2>
+            <p>Контейнер карты подключён через Leaflet и OpenStreetMap, как описано в практической работе.</p>
+            <div id="contactsMap" class="map-canvas" data-lat="59.851337" data-lng="30.321339" data-title="MotoVektor, Московский пр., 140"></div>
+            <div class="license-note">
+                <p>Фото моделей: Wikimedia Commons, лицензия CC BY-SA 4.0.</p>
+                <p><a href="https://commons.wikimedia.org/wiki/File:2021_Yamaha_YZF-R7.jpg" target="_blank" rel="noopener">Yamaha R7</a></p>
+                <p><a href="https://commons.wikimedia.org/wiki/File:KawasakiZ900.jpg" target="_blank" rel="noopener">Kawasaki Z900</a></p>
+                <p><a href="https://commons.wikimedia.org/wiki/File:BMW_F900_GS_left_2024-06.jpg" target="_blank" rel="noopener">BMW F 900 GS</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Head {
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+}
+
+@section Scripts {
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+}

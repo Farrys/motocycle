@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MotoVektor</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+    @await RenderSectionAsync("Head", required: false)
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-row">
+            <a class="brand" href="/">
+                <img src="~/images/logo.svg" alt="MotoVektor" />
+                <span>MotoVektor</span>
+            </a>
+            <nav class="site-nav">
+                <a href="/">Главная</a>
+                <a href="/Catalog">Каталог</a>
+                <a href="/Home/Contacts">Контакты</a>
+                <a href="/Account/Register">Регистрация</a>
+                <a href="/Account/Login">Вход</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="page-content">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-row">
+            <div>© 2026 MotoVektor</div>
+            <div>Мотоциклы для города, трека и путешествий</div>
+        </div>
+    </footer>
+
+    <script src="~/js/site.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

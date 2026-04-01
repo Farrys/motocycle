@@ -1,0 +1,15 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#5b8cff"/>
+    <stop offset="100%" stop-color="#40d9b6"/>
+  </linearGradient>
+</defs>
+<rect width="512" height="512" rx="120" fill="#0d152b"/>
+<circle cx="164" cy="342" r="58" fill="none" stroke="url(#g)" stroke-width="24"/>
+<circle cx="358" cy="342" r="58" fill="none" stroke="url(#g)" stroke-width="24"/>
+<path d="M118 330h74l56-90h92l54 90h26" fill="none" stroke="url(#g)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M238 240l42-58h84" fill="none" stroke="#d6e4ff" stroke-width="20" stroke-linecap="round"/>
+<path d="M294 182h74" fill="none" stroke="#d6e4ff" stroke-width="18" stroke-linecap="round"/>
+<text x="50%" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="700" fill="#e9f1ff" text-anchor="middle">MV</text>
+</svg>

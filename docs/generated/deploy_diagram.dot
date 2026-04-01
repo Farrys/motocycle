@@ -1,0 +1,16 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="white", pad=0.3, nodesep=0.45, ranksep=0.55];
+  node [shape=box, style="rounded,filled", fillcolor="#f7f9ff", color="#5b8cff", fontname="DejaVu Sans", fontsize=11, margin="0.18,0.10"];
+  edge [color="#54627f", arrowsize=0.8, penwidth=1.2, fontname="DejaVu Sans", fontsize=10];
+
+  Browser [label="Client browser\nHTML/CSS/JS"];
+  App [label="MotoVektor web app\nASP.NET Core MVC"];
+  API [label="Internal JSON API\n/api/motorcycles\n/api/finance"];
+  DB [label="SQLite\nUsers + Orders"];
+  Hosting [label="Hosting / Docker\nRender / Railway / VPS", fillcolor="#eef8ff", color="#40d9b6"];
+
+  Browser -> Hosting -> App;
+  Browser -> API;
+  API -> App;
+  App -> DB;
+}

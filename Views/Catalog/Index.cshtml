@@ -1,0 +1,34 @@
+@model IReadOnlyCollection<MotorcycleBase>
+
+<section class="container page-section">
+    <div class="section-head">
+        <h1>Каталог мотоциклов</h1>
+        <p>Каталог поддерживает клиентскую фильтрацию и асинхронную перерисовку карточек через JSON API.</p>
+    </div>
+
+    <div class="filter-bar">
+        <button class="filter-chip is-active" type="button" data-filter="all">Все</button>
+        <button class="filter-chip" type="button" data-filter="sport">Sport</button>
+        <button class="filter-chip" type="button" data-filter="naked">Naked</button>
+        <button class="filter-chip" type="button" data-filter="adventure">Adventure</button>
+    </div>
+
+    <div class="card-grid" id="catalogGrid" data-api-url="/api/motorcycles">
+        @foreach (var item in Model)
+        {
+            <article class="bike-card" data-category="@item.Category.ToString().ToLowerInvariant()">
+                <img src="@item.ImagePath" alt="@item.Brand @item.Model" />
+                <div class="bike-card-body">
+                    <h3>@item.Brand @item.Model</h3>
+                    <p>@item.ShortDescription</p>
+                    <div class="bike-meta">@item.Category · @item.Year</div>
+                    <div class="image-credit">Фото: @item.ImageCredit</div>
+                    <div class="bike-footer">
+                        <strong>@item.GetFinalPrice().ToString("N0") ₽</strong>
+                        <a class="btn btn-small" href="/Catalog/Details/@item.Slug">Открыть</a>
+                    </div>
+                </div>
+            </article>
+        }
+    </div>
+</section>

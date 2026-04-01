@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MotoVektor - Карточка товара</title>
+  <link rel="stylesheet" href="./assets/css/site.css" />
+  <script defer src="./assets/js/details.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./index.html"><img src="./assets/images/logo.svg" alt="logo"><span>MotoVektor</span></a>
+    <nav class="site-nav">
+      <a href="./index.html">Главная</a>
+      <a href="./catalog.html">Каталог</a>
+      <a href="./details.html">Карточка товара</a>
+      <a href="./contacts.html">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-content">
+  <section class="container page-section">
+    <div class="details-layout">
+      <div class="details-visual"><img src="./assets/images/bike-adventure.svg" alt=""></div>
+      <div class="details-copy">
+        <span class="badge">Adventure</span>
+        <h1>BMW F 900 GS</h1>
+        <p>Модель ориентирована на дальние поездки, смешанные покрытия и повседневную эксплуатацию. Карточка товара содержит описание, цену, характеристики и интерактивную форму расчёта покупки.</p>
+        <ul class="spec-list">
+          <li>Год выпуска: 2024</li>
+          <li>Объём двигателя: 895 см³</li>
+          <li>Мощность: 105 л.с.</li>
+          <li>ABS, режимы движения, TFT-дисплей</li>
+        </ul>
+        <div class="price-box">
+          <div class="price">1 834 920 ₽</div>
+          <div class="price-note">Финальная стоимость c учётом категории adventure</div>
+        </div>
+
+        <div class="finance-box">
+          <h3>Кредитный калькулятор</h3>
+          <div class="finance-grid">
+            <div>
+              <label for="initialPayment">Первоначальный взнос</label>
+              <input id="initialPayment" type="number" value="300000">
+            </div>
+            <div>
+              <label for="months">Срок, мес.</label>
+              <select id="months">
+                <option value="12">12</option>
+                <option value="24" selected>24</option>
+                <option value="36">36</option>
+              </select>
+            </div>
+            <div>
+              <label>&nbsp;</label>
+              <button class="btn btn-primary" id="calcBtn" type="button">Рассчитать</button>
+            </div>
+          </div>
+          <div class="finance-result" id="financeResult">Платёж в месяц: 71 683 ₽</div>
+        </div>
+
+        <div class="panel form-panel" style="margin-top:20px">
+          <h3>Заявка на покупку</h3>
+          <form id="orderForm" class="form-grid">
+            <input id="customerName" placeholder="Ваше имя">
+            <input id="customerEmail" placeholder="Email">
+            <select id="paymentType">
+              <option value="credit">Кредит</option>
+              <option value="cash">Полная оплата</option>
+            </select>
+            <select id="deliveryType">
+              <option value="pickup">Самовывоз</option>
+              <option value="delivery">Доставка</option>
+            </select>
+            <input id="customerCity" placeholder="Город">
+            <button class="btn btn-primary" type="submit">Отправить заявку</button>
+          </form>
+          <div class="status ok" id="orderSuccess" hidden>Форма заполнена корректно. В боевой версии данные отправляются в базу данных.</div>
+          <div class="status error" id="orderError" hidden>Проверьте корректность имени и email.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-row"><div>© 2026 MotoVektor</div><div>Динамическая карточка товара</div></div>
+</footer>
+</body>
+</html>

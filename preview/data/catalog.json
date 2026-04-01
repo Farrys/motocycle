@@ -1,0 +1,32 @@
+[
+  {
+    "category":"sport",
+    "title":"Yamaha R7",
+    "description":"Лёгкая спортивная модель для города и трека.",
+    "year":"2024",
+    "engine":"689",
+    "power":"73",
+    "price":"1 363 950 ₽",
+    "image":"./assets/images/bike-sport.svg"
+  },
+  {
+    "category":"naked",
+    "title":"Kawasaki Z900",
+    "description":"Городской нейкед с мощным двигателем и удобной посадкой.",
+    "year":"2024",
+    "engine":"948",
+    "power":"125",
+    "price":"1 417 800 ₽",
+    "image":"./assets/images/bike-naked.svg"
+  },
+  {
+    "category":"adventure",
+    "title":"BMW F 900 GS",
+    "description":"Мотоцикл для путешествий и смешанных маршрутов.",
+    "year":"2024",
+    "engine":"895",
+    "power":"105",
+    "price":"1 834 920 ₽",
+    "image":"./assets/images/bike-adventure.svg"
+  }
+]

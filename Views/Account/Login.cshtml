@@ -1,0 +1,18 @@
+@model LoginViewModel
+
+<section class="container page-section form-page">
+    <div class="panel form-panel">
+        <h1>Вход</h1>
+        @if (ViewBag.Success != null)
+        {
+            <div class="status @(ViewBag.Success ? "ok" : "error")">
+                @(ViewBag.Success ? "Авторизация выполнена." : "Неверный email или пароль.")
+            </div>
+        }
+        <form method="post" class="form-grid">
+            <input asp-for="Email" placeholder="Email" />
+            <input asp-for="Password" type="password" placeholder="Пароль" />
+            <button class="btn btn-primary" type="submit">Войти</button>
+        </form>
+    </div>
+</section>

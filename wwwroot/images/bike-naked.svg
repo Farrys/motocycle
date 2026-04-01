@@ -1,0 +1,12 @@
+<svg width="900" height="520" viewBox="0 0 900 520" xmlns="http://www.w3.org/2000/svg">
+<rect width="900" height="520" rx="46" fill="#10192c"/>
+<circle cx="220" cy="375" r="86" fill="none" stroke="#53d6ff" stroke-width="22"/>
+<circle cx="678" cy="375" r="86" fill="none" stroke="#53d6ff" stroke-width="22"/>
+<path d="M194 348h120l80-128h142l94 128h64" fill="none" stroke="#9b6bff" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M448 220l72-78h122" fill="none" stroke="#ecf3ff" stroke-width="20" stroke-linecap="round"/>
+<path d="M310 348l86-128" fill="none" stroke="#ecf3ff" stroke-width="18" stroke-linecap="round"/>
+<path d="M630 348l-72-128" fill="none" stroke="#ecf3ff" stroke-width="18" stroke-linecap="round"/>
+<rect x="454" y="170" width="98" height="28" rx="10" fill="#53d6ff" opacity="0.9"/>
+<text x="60" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="36" font-weight="700" fill="#f4f7ff">NAKED</text>
+<text x="60" y="130" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#aeb8d0">Учебная иллюстрация для проекта MotoVektor</text>
+</svg>

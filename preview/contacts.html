@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MotoVektor - Контакты</title>
+  <link rel="stylesheet" href="./assets/css/site.css" />
+  <script defer src="./assets/js/contacts.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./index.html"><img src="./assets/images/logo.svg" alt="logo"><span>MotoVektor</span></a>
+    <nav class="site-nav">
+      <a href="./index.html">Главная</a>
+      <a href="./catalog.html">Каталог</a>
+      <a href="./details.html">Карточка товара</a>
+      <a href="./contacts.html">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page-content">
+  <section class="container page-section">
+    <div class="section-head">
+      <h1>Контакты магазина</h1>
+      <p>Телефон: +7 (800) 555-12-19 · Адрес: Санкт-Петербург, Московский пр., 140 · Слоган: «Выбирай маршрут, а не компромисс».</p>
+    </div>
+    <div class="contacts-layout">
+      <div class="panel form-panel">
+        <h2>Написать менеджеру</h2>
+        <form id="contactForm" class="form-grid">
+          <input id="contactName" placeholder="Имя">
+          <input id="contactEmail" placeholder="Email">
+          <textarea id="contactMessage" placeholder="Сообщение"></textarea>
+          <button class="btn btn-primary" type="submit">Отправить</button>
+        </form>
+        <div class="status ok" id="contactOk" hidden>Сообщение подготовлено к отправке.</div>
+        <div class="status error" id="contactError" hidden>Необходимо заполнить все поля формы.</div>
+      </div>
+      <div class="panel map-placeholder">
+        <h2>API карты</h2>
+        <p>В боевой реализации сюда подключается Leaflet + OpenStreetMap. В учебном офлайн-превью показан контейнер под карту магазина.</p>
+        <div style="height:250px;border-radius:20px;border:1px dashed rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;margin-top:16px;color:#c8d2ea">
+          Координаты магазина: 59.879, 30.318
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-row"><div>© 2026 MotoVektor</div><div>Контактная информация и API-карта</div></div>
+</footer>
+</body>
+</html>

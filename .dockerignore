@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+.git/
+docs/
+preview/
+*.db
+temp-build/
+.env.local
+.env.production.local

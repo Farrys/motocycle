@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MotoVektor - Каталог</title>
+  <link rel="stylesheet" href="./assets/css/site.css" />
+  <script defer src="./assets/js/catalog.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-row">
+    <a class="brand" href="./index.html"><img src="./assets/images/logo.svg" alt="logo"><span>MotoVektor</span></a>
+    <nav class="site-nav">
+      <a href="./index.html">Главная</a>
+      <a href="./catalog.html">Каталог</a>
+      <a href="./details.html">Карточка товара</a>
+      <a href="./contacts.html">Контакты</a>
+    </nav>
+  </div>
+</header>
+<main class="page-content">
+  <section class="container page-section">
+    <div class="section-head">
+      <h1>Каталог мотоциклов</h1>
+      <p>Карточки загружаются асинхронно из локального JSON-preview, который моделирует API-слой приложения.</p>
+    </div>
+    <div class="filter-bar">
+      <button class="filter-chip is-active" data-filter="all">Все</button>
+      <button class="filter-chip" data-filter="sport">Sport</button>
+      <button class="filter-chip" data-filter="naked">Naked</button>
+      <button class="filter-chip" data-filter="adventure">Adventure</button>
+    </div>
+    <div class="card-grid" id="catalogGrid"></div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-row"><div>© 2026 MotoVektor</div><div>Асинхронная загрузка каталога</div></div>
+</footer>
+</body>
+</html>

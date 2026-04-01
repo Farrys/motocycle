@@ -1,0 +1,63 @@
+digraph G {
+  graph [rankdir=TB, bgcolor="white", pad=0.35, nodesep=0.45, ranksep=0.7];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [color="#54627f", arrowsize=0.8, penwidth=1.2, fontname="DejaVu Sans", fontsize=10];
+
+  IPricedItem [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#5b8cff" BGCOLOR="#eef4ff">
+      <TR><TD><B>&lt;&lt;interface&gt;&gt; IPricedItem</B></TD></TR>
+      <TR><TD ALIGN="LEFT">+ BasePrice: decimal<BR/>+ GetFinalPrice(): decimal</TD></TR>
+    </TABLE>
+  >];
+
+  MotorcycleBase [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#5b8cff" BGCOLOR="#f7f9ff">
+      <TR><TD><B>&lt;&lt;abstract&gt;&gt; MotorcycleBase</B></TD></TR>
+      <TR><TD ALIGN="LEFT"># Slug: string<BR/># Brand: string<BR/># Model: string<BR/># Category: MotorcycleCategory<BR/># Year: int<BR/># EngineVolume: int<BR/># Horsepower: int<BR/># BasePrice: decimal<BR/># ImagePath: string</TD></TR>
+      <TR><TD ALIGN="LEFT">+ GetFinalPrice(): decimal<BR/>+ GetPositioningNote(): string</TD></TR>
+    </TABLE>
+  >];
+
+  Sport [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#5b8cff" BGCOLOR="#f7f9ff">
+      <TR><TD><B>SportMotorcycle</B></TD></TR>
+      <TR><TD ALIGN="LEFT">+ GetFinalPrice(): decimal<BR/>+ GetPositioningNote(): string</TD></TR>
+    </TABLE>
+  >];
+
+  Naked [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#5b8cff" BGCOLOR="#f7f9ff">
+      <TR><TD><B>NakedMotorcycle</B></TD></TR>
+      <TR><TD ALIGN="LEFT">+ GetFinalPrice(): decimal<BR/>+ GetPositioningNote(): string</TD></TR>
+    </TABLE>
+  >];
+
+  Adventure [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#5b8cff" BGCOLOR="#f7f9ff">
+      <TR><TD><B>AdventureMotorcycle</B></TD></TR>
+      <TR><TD ALIGN="LEFT">+ GetFinalPrice(): decimal<BR/>+ GetPositioningNote(): string</TD></TR>
+    </TABLE>
+  >];
+
+  CatalogService [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#5b8cff" BGCOLOR="#f9fbff">
+      <TR><TD><B>CatalogService</B></TD></TR>
+      <TR><TD ALIGN="LEFT">- _motorcycles: IReadOnlyCollection&lt;MotorcycleBase&gt;</TD></TR>
+      <TR><TD ALIGN="LEFT">+ GetAll(): IReadOnlyCollection&lt;MotorcycleBase&gt;<BR/>+ GetBySlug(slug): MotorcycleBase?<BR/>+ GetFeatured(): IReadOnlyCollection&lt;MotorcycleBase&gt;</TD></TR>
+    </TABLE>
+  >];
+
+  PricingService [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#5b8cff" BGCOLOR="#f9fbff">
+      <TR><TD><B>PricingService</B></TD></TR>
+      <TR><TD ALIGN="LEFT">+ CalculateCreditMonthlyPayment(totalPrice, months, initialPayment): decimal</TD></TR>
+    </TABLE>
+  >];
+
+  MotorcycleBase -> IPricedItem [arrowhead="empty", style="dashed", label="implements"];
+  Sport -> MotorcycleBase [arrowhead="empty"];
+  Naked -> MotorcycleBase [arrowhead="empty"];
+  Adventure -> MotorcycleBase [arrowhead="empty"];
+  CatalogService -> MotorcycleBase [arrowhead="vee", label="uses"];
+  PricingService -> MotorcycleBase [arrowhead="vee", style="dotted", label="works with price"];
+}

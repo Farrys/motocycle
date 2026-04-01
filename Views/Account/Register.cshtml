@@ -1,0 +1,21 @@
+@model RegisterViewModel
+
+<section class="container page-section form-page">
+    <div class="panel form-panel">
+        <h1>Регистрация пользователя</h1>
+        <p>Данные формы сохраняются в базе данных, что используется в третьей практической работе.</p>
+        @if (ViewBag.Success != null)
+        {
+            <div class="status @(ViewBag.Success ? "ok" : "error")">
+                @(ViewBag.Success ? "Пользователь успешно зарегистрирован." : "Пользователь с таким email уже существует.")
+            </div>
+        }
+        <form method="post" class="form-grid">
+            <input asp-for="FullName" placeholder="ФИО" />
+            <input asp-for="Email" placeholder="Email" />
+            <input asp-for="Phone" placeholder="Телефон" />
+            <input asp-for="Password" type="password" placeholder="Пароль" />
+            <button class="btn btn-primary" type="submit">Зарегистрироваться</button>
+        </form>
+    </div>
+</section>

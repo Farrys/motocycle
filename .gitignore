@@ -1,0 +1,14 @@
+bin/
+obj/
+.vs/
+temp-build/
+node_modules/
+
+*.db
+*.db-shm
+*.db-wal
+
+.env.local
+.env.production.local
+
+appsettings.Development.json

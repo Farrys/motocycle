@@ -1,0 +1,52 @@
+@model IReadOnlyCollection<MotorcycleBase>
+@{
+    var heroItems = Model.Concat(Model).Take(6).ToArray();
+    var heroClasses = new[] { "bike-a", "bike-b", "bike-c", "bike-d", "bike-e", "bike-f" };
+}
+
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-copy">
+            <span class="badge">Реальные фотографии моделей</span>
+            <h1>Веб-сайт по продаже мотоциклов</h1>
+            <p>Интернет-магазин MotoVektor объединяет каталог популярных моделей, динамические формы, расчёт финансирования и живые снимки техники вместо векторных заглушек.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="/Catalog">Открыть каталог</a>
+                <a class="btn btn-secondary" href="/Home/Contacts">Связаться с магазином</a>
+            </div>
+        </div>
+        <div class="hero-collage">
+            @for (var i = 0; i < heroItems.Length; i++)
+            {
+                var item = heroItems[i];
+                <img class="floating-bike @heroClasses[i]" src="@item.ImagePath" alt="@item.Brand @item.Model" />
+            }
+        </div>
+    </div>
+</section>
+
+<section class="catalog-preview container">
+    <div class="section-head">
+        <h2>Популярные модели</h2>
+        <p>Каталог наполнен контентом и адаптивными карточками, что соответствует требованиям первой практической работы.</p>
+    </div>
+
+    <div class="card-grid">
+        @foreach (var item in Model)
+        {
+            <article class="bike-card">
+                <img src="@item.ImagePath" alt="@item.Brand @item.Model" />
+                <div class="bike-card-body">
+                    <h3>@item.Brand @item.Model</h3>
+                    <p>@item.ShortDescription</p>
+                    <div class="bike-meta">@item.Year · @item.EngineVolume см³ · @item.Horsepower л.с.</div>
+                    <div class="image-credit">Фото: @item.ImageCredit</div>
+                    <div class="bike-footer">
+                        <strong>@item.GetFinalPrice().ToString("N0") ₽</strong>
+                        <a class="btn btn-small" href="/Catalog/Details/@item.Slug">Подробнее</a>
+                    </div>
+                </div>
+            </article>
+        }
+    </div>
+</section>

@@ -1,0 +1,35 @@
+@model OrderViewModel
+
+<section class="container page-section form-page">
+    <div class="panel form-panel">
+        <h1>Оформление заказа</h1>
+        @if (ViewBag.Success == true)
+        {
+            <div class="status ok">Заявка успешно сохранена.</div>
+        }
+        <form method="post" class="form-grid">
+            <input asp-for="MotorcycleSlug" type="hidden" />
+            <label>Модель</label>
+            <input asp-for="MotorcycleTitle" readonly />
+            <label>Покупатель</label>
+            <input asp-for="CustomerName" />
+            <label>Email</label>
+            <input asp-for="Email" />
+            <label>Тип оплаты</label>
+            <select asp-for="PaymentType">
+                <option value="credit">Кредит</option>
+                <option value="cash">Полная оплата</option>
+            </select>
+            <label>Доставка</label>
+            <select asp-for="DeliveryType">
+                <option value="pickup">Самовывоз</option>
+                <option value="delivery">Доставка</option>
+            </select>
+            <label>Город</label>
+            <input asp-for="City" />
+            <label>Цена</label>
+            <input asp-for="CalculatedPrice" readonly />
+            <button class="btn btn-primary" type="submit">Сохранить заявку</button>
+        </form>
+    </div>
+</section>

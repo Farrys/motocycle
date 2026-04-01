@@ -1,0 +1,127 @@
+@model MotorcycleDetailsViewModel
+
+<section class="container page-section">
+    <div class="details-layout">
+        <div class="details-visual">
+            <img src="@Model.Motorcycle.ImagePath" alt="@Model.Motorcycle.Brand @Model.Motorcycle.Model" />
+            <p class="details-credit">
+                Фото: @Model.Motorcycle.ImageCredit ·
+                <a href="@Model.Motorcycle.ImageSourceUrl" target="_blank" rel="noopener">источник</a>
+            </p>
+        </div>
+        <div class="details-copy">
+            <span class="badge">@Model.Motorcycle.Category</span>
+            <h1>@Model.Motorcycle.Brand @Model.Motorcycle.Model</h1>
+            <p>@Model.Motorcycle.LongDescription</p>
+            <ul class="spec-list">
+                <li>Год: @Model.Motorcycle.Year</li>
+                <li>Объем двигателя: @Model.Motorcycle.EngineVolume см³</li>
+                <li>Мощность: @Model.Motorcycle.Horsepower л.с.</li>
+                <li>Позиционирование: @Model.Motorcycle.GetPositioningNote()</li>
+            </ul>
+            <div class="price-box">
+                <div class="price">@Model.Motorcycle.GetFinalPrice().ToString("N0") ₽</div>
+                <div class="price-note">Финальная цена с учетом категории модели</div>
+            </div>
+
+            <div class="finance-box" data-total-price="@Model.Motorcycle.GetFinalPrice().ToString(System.Globalization.CultureInfo.InvariantCulture)">
+                <h3>Кредитный калькулятор</h3>
+                <div class="finance-grid">
+                    <div>
+                        <label for="initialPayment">Первоначальный взнос</label>
+                        <input id="initialPayment" type="number" value="300000" min="0" step="10000" />
+                    </div>
+                    <div>
+                        <label for="months">Срок, мес.</label>
+                        <select id="months">
+                            <option value="12">12</option>
+                            <option value="24" selected>24</option>
+                            <option value="36">36</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>&nbsp;</label>
+                        <button class="btn btn-primary" id="calcBtn" type="button">Рассчитать</button>
+                    </div>
+                </div>
+                <div class="finance-result" id="financeResult">Платёж в месяц: рассчитывается…</div>
+            </div>
+
+            <div class="panel form-panel inline-form-panel">
+                <h3>Заявка на покупку</h3>
+                @if (ViewBag.OrderSuccess == true)
+                {
+                    <div class="status ok">Заявка успешно сохранена в базе данных.</div>
+                }
+                <form method="post" class="form-grid" id="orderForm">
+                    <input asp-for="Order.MotorcycleSlug" type="hidden" />
+                    <input asp-for="Order.MotorcycleTitle" type="hidden" />
+                    <input asp-for="Order.CalculatedPrice" type="hidden" />
+
+                    <label asp-for="Order.CustomerName">Ваше имя</label>
+                    <input asp-for="Order.CustomerName" />
+                    <span asp-validation-for="Order.CustomerName" class="field-error"></span>
+
+                    <label asp-for="Order.Email">Email</label>
+                    <input asp-for="Order.Email" />
+                    <span asp-validation-for="Order.Email" class="field-error"></span>
+
+                    <label asp-for="Order.PaymentType">Тип оплаты</label>
+                    <select asp-for="Order.PaymentType">
+                        <option value="credit">Кредит</option>
+                        <option value="cash">Полная оплата</option>
+                    </select>
+
+                    <label asp-for="Order.DeliveryType">Способ получения</label>
+                    <select asp-for="Order.DeliveryType">
+                        <option value="pickup">Самовывоз</option>
+                        <option value="delivery">Доставка</option>
+                    </select>
+
+                    <label asp-for="Order.City">Город</label>
+                    <input asp-for="Order.City" />
+                    <span asp-validation-for="Order.City" class="field-error"></span>
+
+                    <button class="btn btn-primary" type="submit">Отправить заявку</button>
+                </form>
+            </div>
+
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="/Orders/Create?slug=@Model.Motorcycle.Slug">Открыть отдельную форму</a>
+                <a class="btn btn-secondary" href="/Catalog">Вернуться в каталог</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+          const financeBox = document.querySelector(".finance-box[data-total-price]");
+          if (!financeBox) return;
+
+          const totalPrice = Number(financeBox.dataset.totalPrice);
+          const initialPayment = document.getElementById("initialPayment");
+          const months = document.getElementById("months");
+          const financeResult = document.getElementById("financeResult");
+          const calcBtn = document.getElementById("calcBtn");
+
+          const formatPrice = (value) => new Intl.NumberFormat("ru-RU").format(Math.round(value)) + " ₽";
+
+          const updatePayment = async () => {
+            const query = new URLSearchParams({
+              totalPrice: String(totalPrice),
+              months: months.value,
+              initialPayment: String(Number(initialPayment.value || 0))
+            });
+
+            const response = await fetch("/api/finance/calculate?" + query.toString());
+            const data = await response.json();
+            financeResult.textContent = "Платёж в месяц: " + formatPrice(Number(data.monthly));
+          };
+
+          calcBtn.addEventListener("click", updatePayment);
+          updatePayment();
+        });
+    </script>
+}

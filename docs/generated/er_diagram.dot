@@ -1,0 +1,12 @@
+digraph G {
+  graph [rankdir=LR, bgcolor="white", pad=0.3, nodesep=0.5, ranksep=0.7];
+  node [shape=record, style="rounded,filled", fillcolor="#fbfcff", color="#5b8cff", fontname="DejaVu Sans", fontsize=11];
+  edge [color="#54627f", arrowsize=0.8, penwidth=1.2, fontname="DejaVu Sans", fontsize=10];
+
+  Users [label="{Users|PK Id: INTEGER\lFullName: TEXT\lEmail: TEXT UNIQUE\lPasswordHash: TEXT\lPhone: TEXT NULL\lCreatedAt: TEXT\l}"];
+  Orders [label="{Orders|PK Id: INTEGER\lFK UserAccountId: INTEGER NULL\lCustomerName: TEXT\lEmail: TEXT\lMotorcycleSlug: TEXT\lMotorcycleTitle: TEXT\lPaymentType: TEXT\lDeliveryType: TEXT\lCity: TEXT NULL\lFinalPrice: REAL\lCreatedAt: TEXT\l}"];
+  Catalog [label="{Service catalog|Motorcycle objects are stored in CatalogService\lnot in a third DB table\l}", fillcolor="#eef8ff", color="#40d9b6"];
+
+  Orders -> Users [arrowhead="crow", label="0..* to 0..1"];
+  Catalog -> Orders [style="dotted", arrowhead="vee", label="motorcycle slug/title written into order"];
+}
